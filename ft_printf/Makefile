@@ -9,8 +9,8 @@ SRC := ft_printf.c ft_printf_char.c ft_printf_str.c ft_printf_ptr_addr.c ft_prin
 
 OBJECTS := $(SRC:.c=.o)
 all: ${NAME}
-$(NAME): $(OBJECTS)
-	ar rcs ${NAME} ${OBJECTS} Makefile
+$(NAME): $(OBJECTS) Makefile
+	ar rcs ${NAME} ${OBJECTS}
 %.o: %.c ${HEAD}
 	${CC} ${FLAGS} ${INCLUDES} -c $< -o $@
 clean:
