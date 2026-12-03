@@ -49,11 +49,20 @@ int main(void)
 	return (0);
 }
 ```
-```sh
-cc main.c libftprintf.a -I. -o test && ./test
-```
 
+>[!TIP] Compiling with a static library file (`.a`)
+> A fast approach to using my printf in your programs is to use the compiled binary `libftprintf.h`	
+> ```sh
+> cc -Wall -Wextra -Werror main.c libftprintf.a -I. -o run.me && ./run.me
+> ```
+
+>[!TIP] Compiling without a static library by using source files (`*.c` && `.h`)
+> If you need to modify any of my functions you can of course use the `*.c` files as in
+> ```sh
+> cc -Wall -Wextra -Werror *.c -I. -o run.me && ./run.me
+> ```
+> The syntax stays similar but make sure to look into your headers just in case you've added a new function or a structure!
 ## Resources
 - `man 3 printf`
 - `man 3 stdarg`
-- AI was used to help write this README.
+- AI was used to help structure and edit some parts of this README.
