@@ -6,7 +6,7 @@
 /*   By: alsadyko <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/26 16:11:13 by alsadyko          #+#    #+#             */
-/*   Updated: 2026/11/04 19:51:56 by alsadyko         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:43:28 by alsadyko         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,4 @@ int				ft_printf_ptr_addr(void *ptr);
 /*UTILS*/
 void			ft_putchar(int c);
 size_t			ft_strlen(const char *s);
-
 #endif
