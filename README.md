@@ -22,13 +22,14 @@ Makefile and, where it makes sense, its own tests.
 
 ## Projects
 
-| Project | Description | Status | Grade |
+| Project | Milestone | Description | Status | Grade |
 |---|---|---|---|
-| [**Libft**](./libft) | My own C library: reimplemented libc functions, extra string and memory helpers, and a linked-list API. | ✅ Done | 100 |
-| [**ft_printf**](./ft_printf) | A custom `printf(3)` built on variadic arguments, handling the core conversion specifiers. | ✅ Done -- | -- |
-| [**get_next_line**](./get_next_line) | Reads a file descriptor one line at a time, using a static buffer to keep leftover data between calls. | ✅ Done | - | 
-| [**push_swap**](./push_swap)| Sorts a stack of integers using two stacks and a limited set of operations, in as few moves as possible. |✅ Done | 100 |
-| [**Workshops**](./workshops) | Exercises and mini-projects from the workshops of League of Makers, a league I was part of. | 🚧 Ongoing | - |
+| [**Libft**](./libft) | M0 | My own C library: reimplemented libc functions, extra string and memory helpers, and a linked-list API. | ✅ Done | 100 |
+| [**ft_printf**](./ft_printf) | M1 | A custom `printf(3)` built on variadic arguments, handling the core conversion specifiers. | ✅ Done | 100 |
+| [**get_next_line**](./get_next_line) | M1 | Reads a file descriptor one line at a time, using a static buffer to keep leftover data between calls. | ✅ Done | 125 | 
+| [**push_swap**](./push_swap) | M1 | Sorts a stack of integers using two stacks and a limited set of operations, in as few moves as possible. |✅ Done | 125 |
+| [**Python Module 00 **] | M2 | | 🚧 Ongoing | --- |
+| [**Workshops**](./workshops) | N/A | Exercises and mini-projects from the workshops of League of Makers, a league I was part of. | 🚧 Ongoing | - |
 | *More to come…* | | ⏳ | |
 
 <details>
