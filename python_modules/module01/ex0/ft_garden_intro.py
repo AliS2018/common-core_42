@@ -1,5 +1,13 @@
-def ft_garden_intro():
-    pass
+#!/usr/bin/env python3
 
-__name__ = "__main__"
+if __name__ == "__main__":
+    print("=== Welcome to My Garden ===")
 
+    plant = "Rose"
+    print(f"Plant: {plant}")
+    height = 25
+    print(f"Height: {height}cm")
+    age = 30
+    print(f"Age: {age} days\n")
+
+    print("=== End of Program ===")
