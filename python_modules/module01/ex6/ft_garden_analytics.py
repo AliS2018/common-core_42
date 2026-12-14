@@ -16,6 +16,10 @@ class Plant:
         self._height = height
         print(f"Height updated: {self._height}cm")
 
+    @staticmethod
+    def check_whole_year(age: int) -> bool:
+        return age > 365
+
     def set_age(self, age: int) -> None:
         if age < 0:
             print(f"{self.name}: Error, age can't be negative")
@@ -97,6 +101,8 @@ class Vegetable(Plant):
 
 
 if __name__ == "__main__":
+    print(f"Is 400 DAYS MORE THAN A YEAR???????????? -> {Plant.check_whole_year(400)}")
+    print(f"Is 30 DAYS MORE THAN A YEAR>>........... -> {Plant.check_whole_year(30)}")
     print("=== Garden Plant Types ===")
     rose = Flower("rose", 15.0, 10, "blue")
     tree = Tree("oak", 200.0, 365, 5.0)
