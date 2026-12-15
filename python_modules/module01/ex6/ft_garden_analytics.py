@@ -20,6 +20,10 @@ class Plant:
     def check_whole_year(age: int) -> bool:
         return age > 365
 
+    @classmethod
+    def anonymous(cls) -> "Plant":
+        return cls("unknown plant", 0.0, 0)
+
     def set_age(self, age: int) -> None:
         if age < 0:
             print(f"{self.name}: Error, age can't be negative")
@@ -65,6 +69,20 @@ class Flower(Plant):
             print(f" {self.name.capitalize()} has not bloomed yet")
 
 
+class Seed(Flower):
+    
+    def __init__(self, name: str, height: float,
+                 age: int, color: str) -> None:
+        super().__init__(name, height, age, color)
+        self.seedcnt = 0
+
+    def bloom(self) -> None:
+        super().bloom()
+        self.seedcnt = 42
+
+    def show(self) -> None:
+        super().show()
+        print(f" Seeds: {self.seedcnt}")
 class Tree(Plant):
 
     def __init__(self, name: str, height: float,
@@ -101,12 +119,16 @@ class Vegetable(Plant):
 
 
 if __name__ == "__main__":
-    print(f"Is 400 DAYS MORE THAN A YEAR???????????? -> {Plant.check_whole_year(400)}")
-    print(f"Is 30 DAYS MORE THAN A YEAR>>........... -> {Plant.check_whole_year(30)}")
-    print("=== Garden Plant Types ===")
+    print("=== Garden Statistics ===")
+    print("=== Check year-old")
+    print(f"Is 30 days more than a year? -> {Plant.check_whole_year(30)}")
+    print(f"Is 400 days more than a year? -> {Plant.check_whole_year(400)}")
+    print()
+
     rose = Flower("rose", 15.0, 10, "blue")
     tree = Tree("oak", 200.0, 365, 5.0)
     vegi = Vegetable("tomato", 5.0, 10, "april")
+    
     print("=== Flower")
     rose.show()
     print("[asking the rose to bloom]")
