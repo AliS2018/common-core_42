@@ -15,9 +15,11 @@ static    int    ft_counter(long n)
     }
     return (i);
 }
+#include <limits.h>
 #include <stdio.h>
 
 int main(void)
 {
-	printf("%d ", ft_counter(1000000000000000000));
+	printf("%d\n", ft_counter(LONG_MAX));
+	return (0);
 }

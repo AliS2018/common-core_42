@@ -33,7 +33,14 @@ PS_OBJ   := $(call obj,$(PS_C) $(PSLIB_C))
 ALL_OBJ  := $(call obj,$(LIBFT_C) $(PRINTF_C)) $(PS_OBJ) \
             $(call obj,$(PS)/srcs/push_swap.c $(PS)/srcs/checker_bonus.c)
 
-all: libft ft_printf push_swap checker
+# Every code/NAME.c is a standalone program: "make NAME" builds
+# executables/NAME_<arch>, "make programs" builds them all.
+PROGS    := $(patsubst code/%.c,%,$(wildcard code/*.c))
+PROG_BIN := $(PROGS:%=executables/%_$(ARCH))
+
+all: libft ft_printf push_swap checker programs
+programs: $(PROG_BIN)
+$(PROGS): %: executables/%_$(ARCH)
 libft: $(LIBFT)
 ft_printf: $(PRINTF)
 push_swap: $(PUSHSWAP)
@@ -52,6 +59,11 @@ $(PUSHSWAP) $(CHECKER):
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $^ -o $@
 
+# Exercises: show warnings, but do not fail on them
+$(PROG_BIN): executables/%_$(ARCH): code/%.c
+	@mkdir -p $(@D)
+	$(CC) -Wall -Wextra $< -o $@
+
 obj/%.o: code/%.c
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
@@ -67,11 +79,11 @@ test: push_swap checker
 clean:
 	rm -rf obj
 fclean: clean
-	rm -f $(LIBFT) $(PRINTF) $(PUSHSWAP) $(CHECKER)
+	rm -f $(LIBFT) $(PRINTF) $(PUSHSWAP) $(CHECKER) $(PROG_BIN)
 re:
 	$(MAKE) fclean
 	$(MAKE) all
 
-.PHONY: all libft ft_printf push_swap checker test clean fclean re
+.PHONY: $(PROGS) programs all libft ft_printf push_swap checker test clean fclean re
 
 -include $(ALL_OBJ:.o=.d)
