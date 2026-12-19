@@ -26,5 +26,5 @@ int main(void)
 	printf("%i\n", ft_atoi("395103"));
 	printf("%i\n", ft_atoi("-1111"));
 
-	
+	return (0);	
 }

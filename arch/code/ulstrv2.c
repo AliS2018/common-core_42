@@ -26,5 +26,6 @@ int main(int argc, char **argv)
 	ft_putchar('\n');
     }
     else
-	ft_putchar('\n');
+		ft_putchar('\n');
+	return (0);
 }
